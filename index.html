@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>✨ Ayasha Badgoti ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@200;300;400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           RESET & BASE
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0b0710;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: default;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           BACKGROUND – ANIMATED GRADIENT + ORBS
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 20% 30%, #1f0e2a 0%, #0b0710 70%);
+        }
+
+        .bg-layer::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 70% 70%, #2d143b 0%, transparent 50%),
+                radial-gradient(circle at 30% 80%, #1a0a22 0%, transparent 40%);
+            animation: bgPulse 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: 0;
+            animation: orbFloat 14s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 105, 180, 0.08);
+            top: -100px;
+            right: -100px;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: rgba(138, 43, 226, 0.06);
+            bottom: -150px;
+            left: -150px;
+            animation-duration: 18s;
+            animation-delay: -6s;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 182, 193, 0.05);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 20s;
+            animation-delay: -10s;
+        }
+
+        @keyframes orbFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(50px, -40px) scale(1.15);
+            }
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           FLOATING PARTICLES (STARS)
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        #particlesCanvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           MAIN CONTAINER
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .app {
+            position: relative;
+            z-index: 10;
+            width: 92%;
+            max-width: 700px;
+            padding: 30px 20px 40px;
+            text-align: center;
+            animation: appIn 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            opacity: 0;
+            transform: translateY(40px) scale(0.96);
+        }
+
+        @keyframes appIn {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           HEADER / AVATAR
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .avatar-wrap {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b9d, #b84b8a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            box-shadow: 0 0 70px rgba(255, 105, 180, 0.15);
+            animation: avatarGlow 3s ease-in-out infinite;
+            position: relative;
+            user-select: none;
+            transition: transform 0.3s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 182, 193, 0.08);
+            animation: ringSpin 20s linear infinite;
+        }
+
+        @keyframes avatarGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 50px rgba(255, 105, 180, 0.10);
+            }
+            50% {
+                box-shadow: 0 0 90px rgba(255, 105, 180, 0.25);
+            }
+        }
+
+        @keyframes ringSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           NAME
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 54px;
+            font-weight: 700;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s ease-in-out infinite alternate;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .name-emoji {
+            -webkit-text-fill-color: initial;
+            background: none;
+            display: inline-block;
+            animation: wiggle 2.4s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                filter: brightness(1);
+            }
+            100% {
+                filter: brightness(1.2);
+            }
+        }
+
+        @keyframes wiggle {
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+            30% {
+                transform: rotate(6deg) scale(1.05);
+            }
+            60% {
+                transform: rotate(-4deg) scale(0.95);
+            }
+        }
+
+        .sub {
+            font-size: 12px;
+            font-weight: 300;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: rgba(255, 182, 193, 0.25);
+            margin-top: -2px;
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           DIVIDER
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 6px 0 22px;
+        }
+
+        .divider-line {
+            width: 50px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 182, 193, 0.12), transparent);
+        }
+
+        .divider-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(255, 182, 193, 0.15);
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dotPulse {
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.6);
+            }
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           TAGLINE
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .tagline {
+            font-size: 14px;
+            font-weight: 300;
+            color: rgba(255, 228, 235, 0.35);
+            letter-spacing: 0.5px;
+            margin-bottom: 28px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .tagline span {
+            color: rgba(255, 182, 193, 0.6);
+            font-weight: 400;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           CARD GRID – 4 EXPERIENCES
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 6px;
+        }
+
+        .exp-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 24px;
+            padding: 22px 12px 18px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .exp-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(255, 105, 180, 0.02), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .exp-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            border-color: rgba(255, 182, 193, 0.10);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .exp-card:hover::before {
+            opacity: 1;
+        }
+
+        .exp-card:active {
+            transform: scale(0.94);
+        }
+
+        .exp-card .icon {
+            font-size: 32px;
+            margin-bottom: 6px;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .exp-card:hover .icon {
+            transform: scale(1.15) rotate(-4deg);
+        }
+
+        .exp-card .label {
+            font-size: 12px;
+            font-weight: 400;
+            color: rgba(255, 228, 235, 0.55);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-family: 'Poppins', sans-serif;
+            transition: color 0.3s ease;
+        }
+
+        .exp-card:hover .label {
+            color: rgba(255, 182, 193, 0.8);
+        }
+
+        .exp-card .badge {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            font-size: 10px;
+            color: rgba(255, 182, 193, 0.15);
+            letter-spacing: 1px;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           OVERLAY / MODAL
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(8, 5, 12, 0.85);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: overlayIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            opacity: 0;
+        }
+
+        .overlay.active {
+            display: flex;
+        }
+
+        @keyframes overlayIn {
+            from {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .overlay-content {
+            max-width: 520px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 40px;
+            padding: 40px 32px 36px;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 60px 160px rgba(0, 0, 0, 0.6);
+            animation: contentIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            transform: translateY(30px) scale(0.96);
+            opacity: 0;
+        }
+
+        .overlay.active .overlay-content {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        @keyframes contentIn {
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .overlay-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: rgba(255, 228, 235, 0.2);
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+        }
+
+        .overlay-close:hover {
+            color: rgba(255, 182, 193, 0.6);
+            background: rgba(255, 255, 255, 0.03);
+            transform: rotate(90deg);
+        }
+
+        .overlay-content .big-icon {
+            font-size: 58px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .overlay-content h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 34px;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .overlay-content p {
+            color: rgba(255, 228, 235, 0.6);
+            font-size: 15px;
+            line-height: 1.8;
+            font-weight: 300;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .overlay-content p strong {
+            color: rgba(255, 182, 193, 0.8);
+            font-weight: 400;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           EXPERIENCE: LOVE LETTER (typing)
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .letter-text {
+            font-family: 'Dancing Script', cursive !important;
+            font-size: 20px !important;
+            color: rgba(255, 228, 235, 0.75) !important;
+            line-height: 1.9 !important;
+            min-height: 120px;
+            text-align: left;
+            padding: 10px 6px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            margin-top: 10px;
+        }
+
+        .letter-text .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 22px;
+            background: rgba(255, 182, 193, 0.3);
+            animation: blink 0.8s step-end infinite;
+            vertical-align: text-bottom;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           EXPERIENCE: HEART RAIN (canvas)
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        #heartRainCanvas {
+            width: 100%;
+            height: 280px;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            margin: 10px 0 4px;
+            display: block;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           EXPERIENCE: MEMORY GALLERY (polaroid)
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .polaroid-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 14px 0 6px;
+        }
+
+        .polaroid {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 14px;
+            padding: 14px 10px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+
+        .polaroid:hover {
+            transform: translateY(-4px) scale(1.02);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 182, 193, 0.06);
+        }
+
+        .polaroid .p-icon {
+            font-size: 34px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .polaroid .p-label {
+            font-size: 10px;
+            color: rgba(255, 228, 235, 0.25);
+            letter-spacing: 0.5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           EXPERIENCE: STAR WISH
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .wish-box {
+            padding: 16px 10px;
+            margin: 10px 0 6px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .wish-box .wish-text {
+            font-size: 18px;
+            color: rgba(255, 228, 235, 0.7);
+            font-family: 'Dancing Script', cursive;
+            line-height: 1.6;
+            transition: all 0.5s ease;
+        }
+
+        .wish-box .wish-emoji {
+            font-size: 32px;
+            margin-top: 4px;
+            animation: twinkle 1.6s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(10deg);
+            }
+        }
+
+        .wish-btn {
+            margin-top: 12px;
+            padding: 10px 28px;
+            border: 1px solid rgba(255, 182, 193, 0.06);
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            color: rgba(255, 182, 193, 0.4);
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .wish-btn:hover {
+            background: rgba(255, 182, 193, 0.04);
+            border-color: rgba(255, 182, 193, 0.08);
+            color: rgba(255, 182, 193, 0.7);
+            transform: translateY(-2px);
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           SCROLLBAR
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .overlay-content::-webkit-scrollbar {
+            width: 3px;
+        }
+        .overlay-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .overlay-content::-webkit-scrollbar-thumb {
+            background: rgba(255, 182, 193, 0.1);
+            border-radius: 10px;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           RESPONSIVE
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        @media (max-width: 520px) {
+            .grid {
+                gap: 10px;
+            }
+            .exp-card {
+                min-height: 100px;
+                padding: 16px 8px 14px;
+            }
+            .exp-card .icon {
+                font-size: 26px;
+            }
+            .exp-card .label {
+                font-size: 10px;
+            }
+            .name {
+                font-size: 38px;
+            }
+            .avatar {
+                width: 86px;
+                height: 86px;
+                font-size: 38px;
+            }
+            .overlay-content {
+                padding: 30px 18px 28px;
+                border-radius: 28px;
+            }
+            .overlay-content h2 {
+                font-size: 28px;
+            }
+            .polaroid-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .letter-text {
+                font-size: 17px !important;
+                min-height: 100px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .name {
+                font-size: 30px;
+            }
+            .grid {
+                gap: 8px;
+            }
+            .exp-card {
+                min-height: 80px;
+                padding: 12px 6px 10px;
+            }
+            .exp-card .icon {
+                font-size: 22px;
+            }
+            .exp-card .label {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+            .overlay-content {
+                padding: 24px 14px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    BACKGROUND
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <div class="bg-layer"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    MAIN APP
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <div class="app">
+
+        <!-- Avatar -->
+        <div class="avatar-wrap">
+            <div class="avatar">🌙</div>
+        </div>
+
+        <!-- Name -->
+        <h1 class="name">
+            Ayasha <span class="name-emoji">☺️</span><br />
+            <span style="font-size:0.72em; background:linear-gradient(135deg,#ffb6c1,#ff69b4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Badgoti</span>
+        </h1>
+        <p class="sub">✦  forever in my heart  ✦</p>
+
+        <div class="divider">
+            <span class="divider-line"></span>
+            <span class="divider-dot"></span>
+            <span class="divider-line"></span>
+        </div>
+
+        <p class="tagline">
+            <span>✦</span>  tap any card to discover magic  <span>✦</span>
+        </p>
+
+        <!-- Grid of Experiences -->
+        <div class="grid">
+
+            <!-- Card 1: Love Letter -->
+            <div class="exp-card" data-experience="letter">
+                <span class="icon">💌</span>
+                <span class="label">Love Letter</span>
+                <span class="badge">✦</span>
+            </div>
+
+            <!-- Card 2: Heart Rain -->
+            <div class="exp-card" data-experience="hearts">
+                <span class="icon">💕</span>
+                <span class="label">Heart Rain</span>
+                <span class="badge">✦</span>
+            </div>
+
+            <!-- Card 3: Memories -->
+            <div class="exp-card" data-experience="memories">
+                <span class="icon">📸</span>
+                <span class="label">Memories</span>
+                <span class="badge">✦</span>
+            </div>
+
+            <!-- Card 4: Star Wish -->
+            <div class="exp-card" data-experience="wish">
+                <span class="icon">⭐</span>
+                <span class="label">Star Wish</span>
+                <span class="badge">✦</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    OVERLAY (shared)
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <div class="overlay" id="overlay">
+        <div class="overlay-content" id="overlayContent">
+            <button class="overlay-close" id="overlayClose">✕</button>
+            <div id="overlayBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // 1. PARTICLE SYSTEM (background stars)
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        const canvas = document.getElementById('particlesCanvas');
+        const ctx = canvas.getContext('2d');
+        let W, H;
+        const particles = [];
+        const PARTICLE_COUNT = 90;
+
+        function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * W;
+                this.y = Math.random() * H;
+                this.size = 0.8 + Math.random() * 1.8;
+                this.speedX = (Math.random() - 0.5) * 0.25;
+                this.speedY = (Math.random() - 0.5) * 0.25 - 0.08;
+                this.opacity = 0.2 + Math.random() * 0.5;
+                this.pulse = Math.random() * Math.PI * 2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.pulse += 0.02;
+                if (this.x < -10 || this.x > W + 10 || this.y < -10 || this.y > H + 10) this.reset();
+                if (this.y < -10) { this.y = H + 10;
+                    this.x = Math.random() * W; }
+            }
+            draw() {
+                const alpha = this.opacity * (0.6 + 0.4 * Math.sin(this.pulse));
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 182, 193, ${alpha * 0.5})`;
+                ctx.fill();
+                // glow
+                ctx.shadowColor = `rgba(255, 105, 180, ${alpha * 0.1})`;
+                ctx.shadowBlur = 12;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, W, H);
+            particles.forEach(p => { p.update();
+                p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // 2. OVERLAY CONTROLLER
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        const overlay = document.getElementById('overlay');
+        const overlayBody = document.getElementById('overlayBody');
+        const overlayClose = document.getElementById('overlayClose');
+
+        function openOverlay(html) {
+            overlayBody.innerHTML = html;
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOverlay() {
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+            // cleanup any running intervals/timeouts
+        }
+
+        overlayClose.addEventListener('click', closeOverlay);
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeOverlay();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeOverlay();
+        });
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // 3. EXPERIENCE: LOVE LETTER (with typing effect)
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function renderLetter() {
+            const fullText = `My dearest Ayasha, ☺️
+
+        Every moment I spend thinking of you feels like a beautiful dream. Your smile lights up my world in ways words can never fully capture.
+
+        You are the poetry my heart never knew it was writing.`;
+
+            return `
+            <span class="big-icon">💌</span>
+            <h2>A Letter for You</h2>
+            <div class="letter-text" id="letterDisplay">
+                <span id="typedText"></span><span class="cursor"></span>
+            </div>
+            <p style="margin-top:12px; font-size:12px; color:rgba(255,182,193,0.2); letter-spacing:1px;">
+                ✦  from my heart to yours  ✦
+            </p>
+            <script>
+                (function() {
+                    const text = ${JSON.stringify(fullText)};
+                    const el = document.getElementById('typedText');
+                    let i = 0;
+                    let speed = 35;
+                    let timer;
+                    function type() {
+                        if (i < text.length) {
+                            el.textContent += text.charAt(i);
+                            i++;
+                            timer = setTimeout(type, speed);
+                        } else {
+                            // remove cursor after done
+                            const cursor = document.querySelector('.cursor');
+                            if (cursor) cursor.style.display = 'none';
+                        }
+                    }
+                    // start after a small delay
+                    setTimeout(type, 400);
+                    // store cleanup
+                    window.__letterTimer = timer;
+                })();
+            <\/script>
+        `;
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // 4. EXPERIENCE: HEART RAIN (canvas)
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function renderHearts() {
+            return `
+            <span class="big-icon">💕</span>
+            <h2>Heart Rain</h2>
+            <p>watch the love fall <strong>✦</strong></p>
+            <canvas id="heartRainCanvas" height="280"></canvas>
+            <p style="font-size:11px; color:rgba(255,182,193,0.15); margin-top:4px;">tap anywhere to add more hearts</p>
+            <script>
+                (function() {
+                    const c = document.getElementById('heartRainCanvas');
+                    const cx = c.getContext('2d');
+                    const rect = c.parentElement.getBoundingClientRect();
+                    const W = c.width = c.clientWidth || 400;
+                    const H = c.height = 280;
+                    const hearts = [];
+                    const emojis = ['❤️','💖','💗','💕','♥','💘','💝'];
+
+                    class Heart {
+                        constructor() { this.reset(); }
+                        reset() {
+                            this.x = Math.random() * W;
+                            this.y = Math.random() * -H;
+                            this.size = 14 + Math.random() * 22;
+                            this.speed = 1.2 + Math.random() * 2.0;
+                            this.wobble = 0.4 + Math.random() * 0.8;
+                            this.phase = Math.random() * Math.PI * 2;
+                            this.emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                            this.opacity = 0.5 + Math.random() * 0.4;
+                        }
+                        update() {
+                            this.y += this.speed;
+                            this.x += Math.sin(this.phase) * this.wobble * 0.5;
+                            this.phase += 0.04;
+                            if (this.y > H + 30) this.reset();
+                        }
+                        draw() {
+                            cx.globalAlpha = this.opacity;
+                            cx.font = this.size + 'px serif';
+                            cx.textAlign = 'center';
+                            cx.textBaseline = 'middle';
+                            cx.fillText(this.emoji, this.x, this.y);
+                            cx.globalAlpha = 1;
+                        }
+                    }
+
+                    for (let i = 0; i < 28; i++) hearts.push(new Heart());
+
+                    let animId;
+                    function drawHearts() {
+                        cx.clearRect(0, 0, W, H);
+                        hearts.forEach(h => { h.update(); h.draw(); });
+                        animId = requestAnimationFrame(drawHearts);
+                    }
+                    drawHearts();
+
+                    // click to add burst
+                    c.addEventListener('click', (e) => {
+                        for (let i = 0; i < 10; i++) {
+                            const h = new Heart();
+                            h.x = (e.offsetX || W/2) + (Math.random()-0.5)*80;
+                            h.y = (e.offsetY || H/2) + (Math.random()-0.5)*60;
+                            h.size = 12 + Math.random() * 26;
+                            hearts.push(h);
+                        }
+                        // limit
+                        if (hearts.length > 120) hearts.splice(0, 20);
+                    });
+
+                    // cleanup
+                    window.__heartAnim = animId;
+                })();
+            <\/script>
+        `;
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // 5. EXPERIENCE: MEMORIES (polaroid gallery)
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function renderMemories() {
+            const items = [
+                { icon: '🌹', label: 'beautiful' },
+                { icon: '✨', label: 'magical' },
+                { icon: '🌙', label: 'dreamy' },
+                { icon: '🌸', label: 'graceful' },
+                { icon: '💫', label: 'starlit' },
+                { icon: '🌺', label: 'radiant' },
+            ];
+            let gridHtml = items.map(item => `
+                <div class="polaroid">
+                    <span class="p-icon">${item.icon}</span>
+                    <span class="p-label">${item.label}</span>
+                </div>
+            `).join('');
+
+            return `
+            <span class="big-icon">📸</span>
+            <h2>Precious Memories</h2>
+            <p>moments that feel like <strong>magic</strong></p>
+            <div class="polaroid-grid">${gridHtml}</div>
+            <p style="font-size:11px; color:rgba(255,182,193,0.15); margin-top:8px;">
+                ✦  each one reminds me of you  ✦
+            </p>
+        `;
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // 6. EXPERIENCE: STAR WISH
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function renderWish() {
+            const wishes = [
+                'May your days be filled with endless joy ☺️',
+                'You are the brightest star in my sky ✨',
+                'Every day with you is a beautiful gift 💝',
+                'Your smile is my favorite sunshine 🌞',
+                'Dream big, my love — the universe is yours 🌌',
+                'You make the world more beautiful just by being in it 🌹',
+            ];
+            let currentWish = wishes[0];
+
+            return `
+            <span class="big-icon">⭐</span>
+            <h2>Make a Wish</h2>
+            <p>a little magic, just for you <strong>✦</strong></p>
+            <div class="wish-box" id="wishBox">
+                <div class="wish-text" id="wishText">${currentWish}</div>
+                <div class="wish-emoji">🌟</div>
+            </div>
+            <button class="wish-btn" id="wishBtn">✦  new wish  ✦</button>
+            <p style="font-size:10px; color:rgba(255,182,193,0.12); margin-top:10px;">tap the button for a new wish</p>
+            <script>
+                (function() {
+                    const wishes = ${JSON.stringify(wishes)};
+                    const textEl = document.getElementById('wishText');
+                    const emojiEl = document.querySelector('.wish-emoji');
+                    const btn = document.getElementById('wishBtn');
+                    let idx = 0;
+                    btn.addEventListener('click', () => {
+                        idx = (idx + 1) % wishes.length;
+                        textEl.style.opacity = '0';
+                        setTimeout(() => {
+                            textEl.textContent = wishes[idx];
+                            textEl.style.opacity = '1';
+                            emojiEl.textContent = ['🌟','✨','💫','⭐','🌠','🌈'][idx % 6];
+                            // bounce animation
+                            emojiEl.style.transform = 'scale(1.5)';
+                            setTimeout(() => emojiEl.style.transform = 'scale(1)', 300);
+                        }, 300);
+                    });
+                })();
+            <\/script>
+        `;
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // 7. CARD CLICK HANDLERS
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        document.querySelectorAll('.exp-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const exp = this.dataset.experience;
+                let html = '';
+                switch (exp) {
+                    case 'letter':
+                        html = renderLetter();
+                        break;
+                    case 'hearts':
+                        html = renderHearts();
+                        break;
+                    case 'memories':
+                        html = renderMemories();
+                        break;
+                    case 'wish':
+                        html = renderWish();
+                        break;
+                    default:
+                        html = '<p>✨ something magical ✨</p>';
+                }
+                openOverlay(html);
+            });
+        });
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // 8. KEYBOARD SHORTCUT: press 'S' for surprise (opens random)
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 's' || e.key === 'S') {
+                const cards = document.querySelectorAll('.exp-card');
+                const rand = cards[Math.floor(Math.random() * cards.length)];
+                if (rand) rand.click();
+            }
+        });
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // 9. CONSOLE EASTER EGG
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        console.log('%c✨ Ayasha Badgoti ✨', 'font-size:26px; font-weight:bold; color:#ff69b4;');
+        console.log('%cYou are beautiful, inside and out ☺️', 'font-size:16px; color:#ffb6c1;');
+        console.log('%cPress "S" for a surprise!', 'font-size:14px; color:#dda0dd;');
+        console.log('%c❤️  made with infinite love  ❤️', 'font-size:13px; color:#ff85a2;');
+    </script>
+
+</body>
+</html>
